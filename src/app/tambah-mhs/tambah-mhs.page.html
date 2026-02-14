@@ -1,0 +1,81 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Tambah Mahasiswa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="formMahasiswa" (ngSubmit)="simpan()">
+
+    <!-- NAMA -->
+    <ion-item>
+      <ion-input
+        label="Nama Lengkap"
+        labelPlacement="floating"
+        formControlName="nama">
+      </ion-input>
+    </ion-item>
+
+    <ion-text color="danger"
+      *ngIf="formMahasiswa.get('nama')?.touched && formMahasiswa.get('nama')?.errors?.['required']">
+      Nama wajib diisi
+    </ion-text>
+
+    <ion-text color="danger"
+      *ngIf="formMahasiswa.get('nama')?.touched && formMahasiswa.get('nama')?.errors?.['minlength']">
+      Nama minimal 3 huruf
+    </ion-text>
+
+    <ion-text color="danger"
+      *ngIf="formMahasiswa.get('nama')?.touched && formMahasiswa.get('nama')?.errors?.['pattern']">
+      Nama tidak boleh mengandung angka
+    </ion-text>
+
+    <!-- NIM -->
+    <ion-item>
+      <ion-input
+        label="NIM"
+        labelPlacement="floating"
+        type="number"
+        formControlName="nim">
+      </ion-input>
+    </ion-item>
+
+    <ion-text color="danger"
+      *ngIf="formMahasiswa.get('nim')?.touched && formMahasiswa.get('nim')?.invalid">
+      NIM wajib diisi dan harus berupa angka
+    </ion-text>
+
+    <!-- PRODI -->
+    <ion-item>
+      <ion-select
+        label="Program Studi"
+        labelPlacement="floating"
+        formControlName="prodi">
+
+        <ion-select-option value="TI">Teknik Informatika</ion-select-option>
+        <ion-select-option value="SI">Sistem Informasi</ion-select-option>
+        <ion-select-option value="DKV">DKV</ion-select-option>
+
+      </ion-select>
+    </ion-item>
+
+    <ion-text color="danger"
+      *ngIf="formMahasiswa.get('prodi')?.touched && formMahasiswa.get('prodi')?.invalid">
+      Program Studi wajib dipilih
+    </ion-text>
+
+    <!-- BUTTON -->
+    <ion-button
+      expand="block"
+      type="submit"
+      class="ion-margin-top"
+      [disabled]="formMahasiswa.invalid">
+      Simpan Data
+    </ion-button>
+
+  </form>
+</ion-content>
